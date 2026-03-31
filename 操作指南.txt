@@ -1,0 +1,132 @@
+============================================================
+          Gemini 图生图操作指南 - 5G硬金戒指设计
+============================================================
+
+【准备工作】
+1. 打开浏览器访问 gemini.google.com
+2. 登录你的Google账号
+3. 确保使用的是 Gemini 2.5 Flash 或更高版本（支持图片生成）
+4. 打开 prompts.txt 文件备用
+
+【项目文件说明】
+  图片/                    → 11张参考底图
+  prompts.txt              → 所有prompt文案（直接复制使用）
+  输出/组1_球体开口戒/     → 保存球体类变体结果
+  输出/组2_四叶草浮雕/     → 保存浮雕类变体结果
+  输出/组3_螺旋纹理/       → 保存纹理类变体结果
+  输出/组4_编织球对比/     → 保存对比类变体结果
+  输出/组5_纯文生图/       → 保存纯文生图结果
+
+
+============================================================
+              第一步：图生图（用底图+prompt）
+============================================================
+
+操作流程：
+┌─────────────────────────────────────────────┐
+│  1. 在Gemini对话框底部点击 "+" 或图片图标     │
+│  2. 选择一张参考图上传（如 180915.jpg）       │
+│  3. 等图片出现在输入框中                      │
+│  4. 从 prompts.txt 复制对应的prompt           │
+│  5. 粘贴到文本输入框                          │
+│  6. 点击发送                                  │
+│  7. 等待生成（通常10-30秒）                   │
+│  8. 查看结果                                  │
+└─────────────────────────────────────────────┘
+
+建议第一轮测试这3组：
+  底图 180915.jpg → 复制"变体1A：球体改水滴形"的prompt
+  底图 181004.jpg → 复制"变体2A：四叶草改六芒星"的prompt
+  底图 180845.jpg → 复制"变体3A：螺旋改为波浪纹"的prompt
+
+
+============================================================
+              第二步：多轮微调
+============================================================
+
+在同一个Gemini对话中，直接输入文字继续调整：
+
+例子：
+  你：[上传底图] + [粘贴变体1A prompt]
+  Gemini：[生成第一版图片]
+  你：Make the gold warmer and richer
+  Gemini：[生成更暖色的版本]
+  你：The band should be thinner
+  Gemini：[调整戒指带宽度]
+  你：Perfect, now show it from a top-down angle
+  Gemini：[换角度生成]
+
+每次只调一个要素，效果最好！
+
+常用微调指令（从prompts.txt底部的"微调Prompt库"复制）：
+  金色太暗 → Make the gold brighter and more reflective
+  背景不白 → Make the background pure white
+  太粗了  → Make the ring band thinner and more delicate
+  太假了  → Make it look more like a real product photo
+
+
+============================================================
+              第三步：纯文生图（不用底图）
+============================================================
+
+不上传任何图片，直接粘贴 prompts.txt 中"组5"的prompt。
+这些是全新设计概念，不基于任何参考图。
+
+适合尝试：
+  概念5A 扭麻花 - 经典款，加工简单
+  概念5B 碎冰面 - 闪烁效果好
+  概念5C 莫比乌斯 - 最有设计感
+
+
+============================================================
+              第四步：保存结果
+============================================================
+
+方法1：在生成的图片上右键 → 另存为图片
+方法2：截屏保存
+
+保存到对应文件夹：
+  球体类  → 输出/组1_球体开口戒/
+  浮雕类  → 输出/组2_四叶草浮雕/
+  纹理类  → 输出/组3_螺旋纹理/
+  对比类  → 输出/组4_编织球对比/
+  文生图  → 输出/组5_纯文生图/
+
+命名建议：概念编号_变体_版本号.jpg
+  例如：1A_水滴_v1.jpg、1A_水滴_v2.jpg
+
+
+============================================================
+              常见问题
+============================================================
+
+Q: Gemini没有生成图片，只返回了文字？
+A: 可能触发了安全限制。试试：
+   - 去掉prompt中的"18K"改为"yellow gold"
+   - 确认使用的是支持图片生成的Gemini版本
+
+Q: 生成的图片里有手/人？
+A: 在prompt末尾加上：
+   "No human hands, no fingers, no person. Show only the ring by itself."
+
+Q: 跟原图太像了，没什么变化？
+A: 加强变化描述，例如：
+   "Create a COMPLETELY NEW design inspired by the overall style of
+    this ring, but with significantly different decorative elements."
+
+Q: 戒指看起来不像能戴的？
+A: 在prompt中强调：
+   "The ring must have a clear circular band that can fit around a finger.
+    Show the finger hole clearly."
+
+Q: 金色看起来像塑料？
+A: 添加：
+   "Realistic metallic gold with environmental reflections,
+    warm specular highlights, and subtle color variations
+    typical of real polished gold jewelry."
+
+Q: 想混合两张底图的风格？
+A: 同时上传两张图，prompt写：
+   "Combine the structural design of image 1 with the surface
+    texture/finish style of image 2. Create a new ring design
+    that merges both aesthetics."

@@ -16,6 +16,9 @@ PROMPTS_FILE = os.path.join(BASE_DIR, "prompts.txt")
 CHROME_PORT = 9222
 GEMINI_URL = "https://gemini.google.com/app"
 
+# ========== Prompt前缀（触发Gemini文生图）==========
+PROMPT_PREFIX = "Generate an image: "
+
 # ========== 时间配置（秒）==========
 DELAY_AFTER_NAV = 3          # 导航后等待
 DELAY_AFTER_UPLOAD = 2       # 图片上传后等待

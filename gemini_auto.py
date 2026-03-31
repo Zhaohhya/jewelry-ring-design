@@ -82,8 +82,9 @@ def process_variant(gemini, group_id, variant_id, timeout, pause=True):
     time.sleep(config.DELAY_AFTER_NAV)
 
     # 2. 先输入prompt（Ctrl+A会清空编辑器，所以必须在图片之前）
+    full_prompt = config.PROMPT_PREFIX + variant["prompt"]
     logger.info("输入Prompt...")
-    gemini.input_prompt(variant["prompt"])
+    gemini.input_prompt(full_prompt)
     time.sleep(0.5)
 
     # 3. 再粘贴底图（组5跳过）— 图片追加到prompt后面，不会被清除

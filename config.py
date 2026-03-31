@@ -44,7 +44,7 @@ def parse_prompts(filepath=None):
                     if text:
                         prompts[current_id] = text
                 # 提取ID
-                match = re.search(r"(\d[A-D])", line)
+                match = re.search(r"(\d+[A-D])", line)
                 if match:
                     current_id = match.group(1)
                     current_lines = []
@@ -133,6 +133,46 @@ GROUPS = {
             "5B": {"label": "碎冰面", "prompt": _PROMPTS.get("5B", "")},
             "5C": {"label": "莫比乌斯", "prompt": _PROMPTS.get("5C", "")},
             "5D": {"label": "字母环", "prompt": _PROMPTS.get("5D", "")},
+        },
+    },
+    "6": {
+        "name": "组6_自然有机",
+        "base_image": None,
+        "variants": {
+            "6A": {"label": "海洋涌流", "prompt": _PROMPTS.get("6A", "")},
+            "6B": {"label": "种荚花苞", "prompt": _PROMPTS.get("6B", "")},
+            "6C": {"label": "沙丘", "prompt": _PROMPTS.get("6C", "")},
+            "6D": {"label": "竹节", "prompt": _PROMPTS.get("6D", "")},
+        },
+    },
+    "7": {
+        "name": "组7_建筑几何",
+        "base_image": None,
+        "variants": {
+            "7A": {"label": "粗犷建筑", "prompt": _PROMPTS.get("7A", "")},
+            "7B": {"label": "螺旋建筑", "prompt": _PROMPTS.get("7B", "")},
+            "7C": {"label": "悬索桥", "prompt": _PROMPTS.get("7C", "")},
+            "7D": {"label": "拱门", "prompt": _PROMPTS.get("7D", "")},
+        },
+    },
+    "8": {
+        "name": "组8_抽象雕塑",
+        "base_image": None,
+        "variants": {
+            "8A": {"label": "纯粹体量", "prompt": _PROMPTS.get("8A", "")},
+            "8B": {"label": "不对称平衡", "prompt": _PROMPTS.get("8B", "")},
+            "8C": {"label": "液态金属", "prompt": _PROMPTS.get("8C", "")},
+            "8D": {"label": "叠石", "prompt": _PROMPTS.get("8D", "")},
+        },
+    },
+    "9": {
+        "name": "组9_质感对比",
+        "base_image": None,
+        "variants": {
+            "9A": {"label": "光哑对比", "prompt": _PROMPTS.get("9A", "")},
+            "9B": {"label": "锤纹丝绸", "prompt": _PROMPTS.get("9B", "")},
+            "9C": {"label": "编织光影", "prompt": _PROMPTS.get("9C", "")},
+            "9D": {"label": "冰霜结晶", "prompt": _PROMPTS.get("9D", "")},
         },
     },
 }
